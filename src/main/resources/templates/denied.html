@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Access denied</title>
+</head>
+<body>
+
+<div th:replace="layout :: layout(~{::#content})">
+    <div id="content">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="h4">Access denied</h1>
+
+                        <div class="alert alert-warning mt-3" role="alert">
+                            The user <code th:text="${username}">user</code> does not have permission to view these records.
+                        </div>
+
+                        <p class="text-secondary">If you want to view higher-tier data, sign out and sign in as a different demo user.</p>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-primary" href="/">Back to home</a>
+                            <a class="btn btn-outline-secondary" href="/data/dataset">Go to dataset</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

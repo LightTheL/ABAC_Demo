@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>ABAC Demo</title>
+</head>
+<body>
+
+<div th:replace="layout :: layout(~{::#content})">
+    <div id="content">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="h3 mb-3">Tier-based ABAC demo</h1>
+                        <p class="text-secondary">Dataset records are filtered by the user’s tier attribute.</p>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-primary" href="/data/dataset">View dataset</a>
+                            <a class="btn btn-outline-secondary" href="/data/free">/data/free</a>
+                            <a class="btn btn-outline-secondary" href="/data/premium">/data/premium</a>
+                            <a class="btn btn-outline-secondary" href="/data/pro">/data/pro</a>
+                        </div>
+
+                        <hr class="my-4"/>
+
+                        <h2 class="h5">Demo users</h2>
+                        <p class="mb-2">Password for all users: <code>password</code></p>
+                        <ul class="mb-0">
+                            <li><code>freeUser</code> (FREE)</li>
+                            <li><code>premiumUser</code> (PREMIUM)</li>
+                            <li><code>proUser</code> (PRO)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

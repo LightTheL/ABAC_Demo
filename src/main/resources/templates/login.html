@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Login</title>
+</head>
+<body>
+
+<div th:replace="layout :: layout(~{::#content})">
+    <div id="content">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h1 class="h4 mb-3">Sign in</h1>
+
+                        <div class="alert alert-danger" role="alert" th:if="${param.error}">
+                            Invalid username or password.
+                        </div>
+                        <div class="alert alert-success" role="alert" th:if="${param.logout}">
+                            You have been signed out.
+                        </div>
+
+                        <form method="post" action="/login">
+                            <div class="mb-3">
+                                <label class="form-label" for="username">Username</label>
+                                <input class="form-control" id="username" name="username" autocomplete="username"/>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="password">Password</label>
+                                <input class="form-control" id="password" name="password" type="password"
+                                       autocomplete="current-password"/>
+                            </div>
+
+                            <button class="btn btn-primary w-100" type="submit">Sign in</button>
+                        </form>
+
+                        <hr class="my-4"/>
+                        <div class="small text-secondary">
+                            <div>Demo users (password: <code>password</code>)</div>
+                            <ul class="mb-0">
+                                <li><code>freeUser</code></li>
+                                <li><code>premiumUser</code></li>
+                                <li><code>proUser</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
