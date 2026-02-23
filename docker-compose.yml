@@ -1,0 +1,32 @@
+services:
+  cassandra:
+    image: cassandra:4.1
+    container_name: abac_demo_cassandra
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=abac-demo
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' 127.0.0.1 9042"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+
+  cassandra-init:
+    image: cassandra:4.1
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    volumes:
+      - ./cassandra/init.cql:/init.cql:ro
+    entrypoint: ["/bin/bash", "-lc"]
+    command: >
+      "cqlsh cassandra 9042 -f /init.cql && echo 'Cassandra schema/seed applied.'"
+    restart: "no"
+
+volumes:
+  cassandra_data:

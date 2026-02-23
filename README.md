@@ -2,6 +2,8 @@ ABAC Demo (Free / Premium / Pro)
 
 This small Spring Boot application demonstrates attribute-based access control (ABAC) using a Tier attribute (FREE, PREMIUM, PRO).
 
+It uses **Apache Cassandra** to store dataset records. Each record has a `tier` attribute, and the UI/API only returns records the current user's tier allows.
+
 Users (in-memory):
 - freeUser / password -> TIER_FREE
 - premiumUser / password -> TIER_PREMIUM
@@ -9,48 +11,59 @@ Users (in-memory):
 
 Auth:
 - Form-based login at `/login`
-- Logout via POST `/logout` (there is a "Sign out" button on the home page)
+- Logout via POST `/logout` (there is a "Sign out" button in the navbar)
 
-Endpoints:
-- GET /              -> home page with links + sign out
-- GET /data/free     -> requires FREE
-- GET /data/premium  -> requires PREMIUM
-- GET /data/pro      -> requires PRO
-- GET /data/dataset  -> returns the dataset records visible to the authenticated user (records are tagged with a Tier)
+Navigation:
+- GET /       -> home page
+- GET /data   -> dataset chooser page
 
-Dataset behavior:
-- Records have a Tier attribute. The endpoint `/data/dataset` returns only records the current user's tier allows:
+Simple dataset (current ABAC demo):
+- GET /data/simple/dataset  -> dataset records visible to the authenticated user (filtered by tier)
+- GET /data/simple/free     -> requires FREE (shows FREE records)
+- GET /data/simple/premium  -> requires PREMIUM (shows PREMIUM records)
+- GET /data/simple/pro      -> requires PRO (shows PRO records)
+
+Standard dataset (placeholder for future work):
+- GET /data/standard/dataset
+- GET /data/standard/free
+- GET /data/standard/premium
+- GET /data/standard/pro
+
+Dataset behavior (simple dataset):
+- Records have a Tier attribute. The page `/data/simple/dataset` returns only records the current user's tier allows:
   - freeUser: sees only FREE records
   - premiumUser: sees FREE and PREMIUM records
   - proUser: sees FREE, PREMIUM and PRO records
 
+Cassandra (local dev)
+
+The application expects a local Cassandra running on `127.0.0.1:9042` with:
+- keyspace: `abac_demo`
+- table: `dataset_record (id int PRIMARY KEY, name text, tier text)`
+
+Start Cassandra (Docker Compose):
+
+1. `docker compose up -d`
+2. Wait ~30-60 seconds for Cassandra to become ready.
+
 Build & run (Maven):
 
-1. mvn clean package
-2. mvn spring-boot:run
+1. `mvn clean package`
+2. `mvn spring-boot:run`
 
 Or run `AbacDemoApplication` from IntelliJ.
 
-After starting the application, open your browser and go to [http://localhost:8080](http://localhost:8080). You should see basic info and links.
+After starting the application, open your browser and go to http://localhost:8080
 
 Sample browser flow:
 
 1. Open http://localhost:8080/login
 2. Sign in as one of the demo users (password: `password`)
-3. Use the home page button to view `/data/dataset`
+3. Go to `/data` and select **Simple dataset**
 4. Click "Sign out" to switch accounts
 
-# Dataset examples
-
-# free user sees only FREE records
-curl -u freeUser:password http://localhost:8080/data/dataset
-# premium user sees FREE and PREMIUM
-curl -u premiumUser:password http://localhost:8080/data/dataset
-# pro user sees all tiers
-curl -u proUser:password http://localhost:8080/data/dataset
-
 Tests:
-- mvn test
+- `mvn test`
 
 Notes:
 - Passwords are stored with NoOpPasswordEncoder for the demo. Use BCryptPasswordEncoder for production.

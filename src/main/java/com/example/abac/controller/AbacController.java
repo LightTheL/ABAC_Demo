@@ -79,4 +79,32 @@ public class AbacController {
                 .filter(r -> abacService.hasTier(auth, r.getTier()))
                 .collect(Collectors.toList());
     }
+
+    // -------------------------
+    // JSON API Endpoints (simple namespace)
+    // -------------------------
+
+    @GetMapping(value = "/api/data/simple/free", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("@abacService.hasTier(authentication, T(com.example.abac.security.Tier).FREE)")
+    public Map<String, String> freeApiSimple(Authentication auth) {
+        return setupForTier(auth, Tier.FREE);
+    }
+
+    @GetMapping(value = "/api/data/simple/premium", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("@abacService.hasTier(authentication, T(com.example.abac.security.Tier).PREMIUM)")
+    public Map<String, String> premiumApiSimple(Authentication auth) {
+        return setupForTier(auth, Tier.PREMIUM);
+    }
+
+    @GetMapping(value = "/api/data/simple/pro", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("@abacService.hasTier(authentication, T(com.example.abac.security.Tier).PRO)")
+    public Map<String, String> proApiSimple(Authentication auth) {
+        return setupForTier(auth, Tier.PRO);
+    }
+
+    @GetMapping(value = "/api/data/simple/dataset", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("isAuthenticated()")
+    public List<DatasetRecord> datasetApiSimple(Authentication auth) {
+        return visibleRecordsFor(auth);
+    }
 }

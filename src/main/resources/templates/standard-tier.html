@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle}">Standard dataset tier</title>
+</head>
+<body>
+
+<div th:replace="layout :: layout(~{::#content})">
+    <div id="content">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+                <h1 class="h3 mb-1" th:text="${pageTitle}">Standard dataset tier</h1>
+                <div class="text-secondary">Placeholder tier page for the standard dataset.</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-outline-secondary" href="/data/standard/dataset">Dataset</a>
+                <a class="btn btn-outline-secondary" href="/data/standard/free">FREE</a>
+                <a class="btn btn-outline-secondary" href="/data/standard/premium">PREMIUM</a>
+                <a class="btn btn-outline-secondary" href="/data/standard/pro">PRO</a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <p class="mb-0 text-secondary">
+                    This page will show the standard dataset records filtered by tier.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

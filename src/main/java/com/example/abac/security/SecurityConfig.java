@@ -26,9 +26,9 @@ public class SecurityConfig {
         return manager;
     }
 
+    // Using NoOpPasswordEncoder for demo purposes only..
     @Bean
     public PasswordEncoder passwordEncoder() {
-        // For demo purposes only. In production use BCryptPasswordEncoder.
         return NoOpPasswordEncoder.getInstance();
     }
 

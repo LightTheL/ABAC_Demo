@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
  * tier-based ABAC rules.
  */
 @Controller
+@RequestMapping("/data/simple")
 public class DatasetController {
 
     private final DatasetService datasetService;
@@ -32,7 +34,7 @@ public class DatasetController {
 
     // The main dataset page:
     // Lists all records visible to the user based on their attribute tier.
-    @GetMapping("/data/dataset")
+    @GetMapping("/dataset")
     @PreAuthorize("isAuthenticated()")
     public String datasetPage(Authentication auth, Model model) {
         List<DatasetRecord> visible = visibleRecordsFor(auth);
@@ -49,19 +51,19 @@ public class DatasetController {
     // HTML page endpoints for each tier
     // -------------------------
 
-    @GetMapping("/data/free")
+    @GetMapping("/free")
     @PreAuthorize("@abacService.hasTier(authentication, T(com.example.abac.security.Tier).FREE)")
     public String freePage(Authentication auth, Model model) {
         return tierPage(auth, model, Tier.FREE);
     }
 
-    @GetMapping("/data/premium")
+    @GetMapping("/premium")
     @PreAuthorize("@abacService.hasTier(authentication, T(com.example.abac.security.Tier).PREMIUM)")
     public String premiumPage(Authentication auth, Model model) {
         return tierPage(auth, model, Tier.PREMIUM);
     }
 
-    @GetMapping("/data/pro")
+    @GetMapping("/pro")
     @PreAuthorize("@abacService.hasTier(authentication, T(com.example.abac.security.Tier).PRO)")
     public String proPage(Authentication auth, Model model) {
         return tierPage(auth, model, Tier.PRO);

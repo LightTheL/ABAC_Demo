@@ -37,5 +37,14 @@ public class HomeController {
         model.addAttribute("pageTitle", "Access denied");
         return "denied";
     }
-}
 
+    @GetMapping("/data")
+    public String dataHome(Authentication auth, Model model) {
+        if (auth != null && auth.isAuthenticated()) {
+            model.addAttribute("username", auth.getName());
+        }
+        model.addAttribute("pageTitle", "Datasets");
+        model.addAttribute("activeNav", "data");
+        return "data-home";
+    }
+}
