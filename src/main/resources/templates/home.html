@@ -13,14 +13,41 @@
             <div class="col-lg-10">
                 <div class="card shadow-sm">
                     <div class="card-body">
-                        <h1 class="h3 mb-3">Tier-based ABAC demo</h1>
-                        <p class="text-secondary">Dataset records are filtered by the user’s tier attribute.</p>
+                        <h1 class="h3 mb-2">Tier-based ABAC demo</h1>
+                        <p class="text-secondary mb-4">Dataset records are filtered by the user's tier attribute.</p>
 
-                        <div class="d-flex gap-2 flex-wrap">
-                            <a class="btn btn-primary" href="/data">View datasets</a>
-                            <a class="btn btn-outline-secondary" href="/data/simple/free">/data/simple/free</a>
-                            <a class="btn btn-outline-secondary" href="/data/simple/premium">/data/simple/premium</a>
-                            <a class="btn btn-outline-secondary" href="/data/simple/pro">/data/simple/pro</a>
+                        <div class="mb-4">
+                            <h2 class="h5">Choose a dataset</h2>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a class="btn btn-primary" href="/data/simple/dataset">Simple dataset</a>
+                                <a class="btn btn-outline-primary" href="/data/standard/dataset">Standard dataset</a>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 bg-light">
+                                    <h2 class="h6 mb-3">Simple dataset shortcuts</h2>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <a class="btn btn-outline-secondary" href="/data/simple/dataset">Dataset</a>
+                                        <a class="btn btn-outline-secondary" href="/data/simple/free">FREE</a>
+                                        <a class="btn btn-outline-secondary" href="/data/simple/premium">PREMIUM</a>
+                                        <a class="btn btn-outline-secondary" href="/data/simple/pro">PRO</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 bg-light">
+                                    <h2 class="h6 mb-3">Standard dataset shortcuts</h2>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <a class="btn btn-outline-secondary" href="/data/standard/dataset">Dataset</a>
+                                        <a class="btn btn-outline-secondary" href="/data/standard/free">FREE</a>
+                                        <a class="btn btn-outline-secondary" href="/data/standard/premium">PREMIUM</a>
+                                        <a class="btn btn-outline-secondary" href="/data/standard/pro">PRO</a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <hr class="my-4"/>
@@ -32,6 +59,10 @@
                             <li><code>premiumUser</code> (PREMIUM)</li>
                             <li><code>proUser</code> (PRO)</li>
                         </ul>
+
+                        <div class="text-secondary small mt-3">
+                            Use "Sign out" in the top-right to switch users.
+                        </div>
                     </div>
                 </div>
             </div>

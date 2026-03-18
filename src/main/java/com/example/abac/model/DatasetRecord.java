@@ -15,7 +15,6 @@ public class DatasetRecord {
     private Tier tier;
 
     public DatasetRecord() {
-        // required by Spring Data
     }
 
     public DatasetRecord(Integer id, String name, Tier tier) {

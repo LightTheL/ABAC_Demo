@@ -69,7 +69,7 @@ public class DatasetController {
         return tierPage(auth, model, Tier.PRO);
     }
 
-    // Helper method to render a tier-specific page with records filtered by the required tier
+    // Helper method to render a tier-specific simple page with records filtered by the required tier
     private String tierPage(Authentication auth, Model model, Tier required) {
         List<DatasetRecord> records = visibleRecordsFor(auth).stream()
                 .filter(r -> r.getTier() == required)

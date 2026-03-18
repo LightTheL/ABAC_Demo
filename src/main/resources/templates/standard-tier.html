@@ -3,18 +3,18 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title th:text="${pageTitle}">Standard dataset tier</title>
+    <title th:text="${pageTitle}">Standard dataset - Tier</title>
 </head>
 <body>
-
 <div th:replace="layout :: layout(~{::#content})">
     <div id="content">
         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
             <div>
-                <h1 class="h3 mb-1" th:text="${pageTitle}">Standard dataset tier</h1>
-                <div class="text-secondary">Placeholder tier page for the standard dataset.</div>
+                <h1 class="h3 mb-1" th:text="${requiredTier} + ' records'">Tier records</h1>
+                <div class="text-secondary">Only visible if you have access to this tier.</div>
             </div>
             <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-outline-secondary" href="/data">Back</a>
                 <a class="btn btn-outline-secondary" href="/data/standard/dataset">Dataset</a>
                 <a class="btn btn-outline-secondary" href="/data/standard/free">FREE</a>
                 <a class="btn btn-outline-secondary" href="/data/standard/premium">PREMIUM</a>
@@ -24,14 +24,37 @@
 
         <div class="card shadow-sm">
             <div class="card-body">
-                <p class="mb-0 text-secondary">
-                    This page will show the standard dataset records filtered by tier.
-                </p>
+                <div th:if="${#lists.isEmpty(records)}" class="alert alert-info mb-0">
+                    No records visible for this tier.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(records)}" class="table-responsive">
+                    <table class="table table-sm table-striped align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Created by</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                            <th>Tier</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="r : ${records}">
+                            <td th:text="${r.id}">1</td>
+                            <td th:text="${r.name}">Example</td>
+                            <td th:text="${r.createdBy}">system</td>
+                            <td th:text="${r.status}">ACTIVE</td>
+                            <td th:text="${r.timestamp}">2026-01-01T00:00:00Z</td>
+                            <td><span class="badge bg-secondary" th:text="${r.tier}">FREE</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 </div>
-
 </body>
 </html>
-

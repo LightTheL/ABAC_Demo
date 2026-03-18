@@ -17,13 +17,13 @@ Navigation:
 - GET /       -> home page
 - GET /data   -> dataset chooser page
 
-Simple dataset (current ABAC demo):
+Simple dataset:
 - GET /data/simple/dataset  -> dataset records visible to the authenticated user (filtered by tier)
 - GET /data/simple/free     -> requires FREE (shows FREE records)
 - GET /data/simple/premium  -> requires PREMIUM (shows PREMIUM records)
 - GET /data/simple/pro      -> requires PRO (shows PRO records)
 
-Standard dataset (placeholder for future work):
+Standard dataset:
 - GET /data/standard/dataset
 - GET /data/standard/free
 - GET /data/standard/premium
@@ -35,6 +35,12 @@ Dataset behavior (simple dataset):
   - premiumUser: sees FREE and PREMIUM records
   - proUser: sees FREE, PREMIUM and PRO records
 
+Dataset behavior (standard dataset):
+- Records have a Tier attribute. The page `/data/standard/dataset` returns only records the current user's tier allows:
+  - freeUser: sees only FREE records
+  - premiumUser: sees FREE and PREMIUM records
+  - proUser: sees FREE, PREMIUM and PRO records
+  
 Cassandra (local dev)
 
 The application expects a local Cassandra running on `127.0.0.1:9042` with:
