@@ -24,16 +24,30 @@ public class StandardDatasetRecord {
 
     private Tier tier;
 
+    private String allegiance;
+
+    @Column("entity_type")
+    private String entityType;
+
+    private double latitude;
+    private double longitude;
+
     public StandardDatasetRecord() {
     }
 
-    public StandardDatasetRecord(Integer id, String name, String createdBy, String status, Instant timestamp, Tier tier) {
+    public StandardDatasetRecord(Integer id, String name, String createdBy, String status,
+                                 Instant timestamp, Tier tier, String allegiance,
+                                 String entityType, double latitude, double longitude) {
         this.id = id;
         this.name = name;
         this.createdBy = createdBy;
         this.status = status;
         this.timestamp = timestamp;
         this.tier = tier;
+        this.allegiance = allegiance;
+        this.entityType = entityType;
+        this.latitude = latitude;
+        this.longitude = longitude;
     }
 
     public Integer getId() {
@@ -82,5 +96,37 @@ public class StandardDatasetRecord {
 
     public void setTier(Tier tier) {
         this.tier = tier;
+    }
+
+    public String getAllegiance() {
+        return allegiance;
+    }
+
+    public void setAllegiance(String allegiance) {
+        this.allegiance = allegiance;
+    }
+
+    public String getEntityType() {
+        return entityType;
+    }
+
+    public void setEntityType(String entityType) {
+        this.entityType = entityType;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
     }
 }

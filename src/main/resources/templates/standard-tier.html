@@ -29,11 +29,15 @@
                 </div>
 
                 <div th:if="${!#lists.isEmpty(records)}" class="table-responsive">
-                    <table class="table table-sm table-striped align-middle mb-0">
+                    <table class="table table-sm table-striped align-middle mb-0" id="dataTable">
                         <thead>
                         <tr>
                             <th>ID</th>
                             <th>Name</th>
+                            <th>Entity Type</th>
+                            <th>Allegiance</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
                             <th>Created by</th>
                             <th>Status</th>
                             <th>Timestamp</th>
@@ -44,6 +48,10 @@
                         <tr th:each="r : ${records}">
                             <td th:text="${r.id}">1</td>
                             <td th:text="${r.name}">Example</td>
+                            <td th:text="${r.entityType}">ship</td>
+                            <td th:text="${r.allegiance}">blue</td>
+                            <td th:text="${r.latitude}">33.6</td>
+                            <td th:text="${r.longitude}">-118.5</td>
                             <td th:text="${r.createdBy}">system</td>
                             <td th:text="${r.status}">ACTIVE</td>
                             <td th:text="${r.timestamp}">2026-01-01T00:00:00Z</td>
@@ -56,5 +64,29 @@
         </div>
     </div>
 </div>
+
+<!-- SORTING SCRIPT -->
+<script>
+    function sortTableById() {
+        console.log('🔄 Starting sort by ID...');
+        const table = document.getElementById('dataTable');
+        if (!table) {
+            console.warn('Table not found!');
+            return;
+        }
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        rows.sort((a, b) => {
+            const idA = parseInt(a.cells[0].textContent.trim()) || 0;
+            const idB = parseInt(b.cells[0].textContent.trim()) || 0;
+            return idA - idB;
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+    }
+
+    document.addEventListener('DOMContentLoaded', sortTableById);
+</script>
 </body>
 </html>
